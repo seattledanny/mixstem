@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" class="groovix-product-mixstem">
+<!--
+  Groovix MixStem — the DJ Edit Factory.
+
+  This shell is deliberately dumb: it ships the chrome (topbar + stage) and
+  nothing else. Every screen is built by the ES modules under static/js, which
+  bootstrap from GET /api/state. No build step, no framework, no CDN beyond the
+  Google Fonts link mandated by MASTER-SPEC §5 "Font loading".
+
+  Asset URLs are absolute /static/… so this file renders identically whether the
+  Flask app serves it via render_template() or send_from_directory(); it needs
+  no Jinja context. The ?v= query is the cache-bust handle — bump it on release
+  (pywebview's WKWebView caches aggressively).
+-->
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MixStem</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Inter:opsz,wght,slnt@14..32,100..900,-10..0&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@100..800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/css/mixstem.css?v=0.1.0-redrum2">
+</head>
+<body>
+
+  <div class="app">
+
+    <header class="topbar">
+      <div class="wordmark" aria-label="MixStem">
+        <span class="l1">Mix</span><span class="l2">Stem</span>
+      </div>
+
+      <div class="seg" role="tablist" id="view-tabs" aria-label="View">
+        <button role="tab" data-view="edit"    aria-selected="true">Edit</button>
+        <button role="tab" data-view="queue"   aria-selected="false">Queue</button>
+        <button role="tab" data-view="presets" aria-selected="false">Presets</button>
+      </div>
+
+      <div class="topbar-spacer"></div>
+
+      <span class="drive-chip" id="drive-chip">
+        <i class="dot faint"></i><span class="chip-text">Starting…</span>
+      </span>
+
+      <a class="btn btn-ghost btn-sm" href="/gig" id="gig-mode-link" title="The one-drop gig pipeline">Gig&nbsp;mode ▸</a>
+      <button class="btn btn-ghost btn-sm" id="settings-btn">Settings</button>
+    </header>
+
+    <main class="stage" id="stage">
+      <section class="view" id="view-edit"></section>
+      <section class="view" id="view-queue" hidden></section>
+      <section class="view" id="view-presets" hidden></section>
+    </main>
+
+  </div>
+
+  <!-- Full-window drag target. Shown only while a file is over the window. -->
+  <div class="drop-overlay" id="drop-overlay" hidden>
+    <div class="drop-card">Drop to build an extended mix</div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div class="toast-root" id="toast-root"></div>
+
+  <!--
+    Last-resort file picker. Preferred paths, in order:
+      1. window.pywebview.api.pick_file()  — native dialog, returns a real path
+      2. POST /api/pick-file               — same dialog, driven from Flask
+      3. this input + POST /api/upload     — browser picker, file is copied in
+  -->
+  <input type="file" id="file-fallback" hidden
+         accept=".mp3,.wav,.aiff,.aif,.flac,.m4a,.ogg,audio/*">
+
+  <script type="module" src="/static/js/main.js?v=0.1.0-redrum2"></script>
+
+  <noscript>
+    <div class="empty is-error">
+      <h3>MixStem needs JavaScript</h3>
+      <p>The whole interface is built at runtime from the analysis API.</p>
+    </div>
+  </noscript>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ── macOS ────────────────────────────────────────────────────────────────────
+.DS_Store
+._*
+
+# ── MixStem working files ────────────────────────────────────────────────────
+# Separated stems are ephemeral by policy and enormous (4 files x ~5 MB per track).
+# Rendered edits are the product, not source. Neither ever belongs in git.
+stems/
+*.stem.wav
+scratch/
+out/
+renders/
+*.aiff
+*.wav
+*.flac
+*.mp3
+*.m4a
+
+# Local state that mirrors ~/Library/Application Support/Groovix/MixStem/
+*.db
+*.db-wal
+*.db-shm
+settings.json
+logs/
+
+# Demucs model weights — downloaded on first run (~500 MB), never vendored.
+models/
+*.th
+*.pt
+*.ckpt
+
+# ── Editor ───────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+
+# ── Secrets ──────────────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+# --- backup defaults (added 2026-10-30) ---
+
+# deps / build / caches
+node_modules/
+.venv*/
+venv/
+env/
+__pycache__/
+*.pyc
+.DS_Store
+dist/
+build/
+.next/
+.wrangler/
+.vercel/
+target/
+.turbo/
+.cache/
+.pytest_cache/
+.expo/
+.dart_tool/
+Pods/
+.gradle/
+.svelte-kit/
+.playwright-mcp/
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.keystore
+*.mobileprovision
+.dev.vars
+*credentials*.json
+*token*.json
+client_secret*.json
+service-account*.json
+.monitor-key.txt
+# media
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.mkv
+*.avi
+*.wav
+*.aif
+*.aiff
+*.flac
+*.mp3
+*.m4a
+*.ogg
+*.raw
+*.arw
+*.cr2
+*.nef
+*.dng
+*.heic
+*.psd
+*.insv
+*.insp
+*.lrv
+# archives / binaries / models
+*.zip
+*.dmg
+*.pkg
+*.iso
+*.tar
+*.tgz
+*.gz
+*.7z
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.ckpt
+*.bin
+*.h5
+*.npz
+*.npy
+*.app/
+# bundled runtimes
+site-packages/
+lib/python*/
+pyengine/
+*.dylib
+*.so
+# local-only secret/config/data files
+.cursor/
+*.bak
+*.bak-*
+config.env*
+.admin-key
+.cache
+.cache-*
+backups/
+postgres*/
+dt-work/
+gmail_*.json
+*client_secret*.json
+spotify_enrich.json
+# personal data
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.qfx
+*.ofx
+*.pdf
+
+
+# >10MB files
+

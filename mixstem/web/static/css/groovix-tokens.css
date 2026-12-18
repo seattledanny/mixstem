@@ -1,0 +1,204 @@
+/* ─── Groovix Design System Tokens · v1.2 · 2026-05-27 ────────────────────
+ * Master CSS token file for all web-based Groovix products
+ * (CrateScrape, ReadySet, DanceBuilder, Event Portal, TagDeck-Tauri).
+ *
+ * v1.2 additions: DJ-domain color tokens (Camelot wheel, BPM tier,
+ * Energy gradient) per MASTER-SPEC §13. Platform-inset token per §21.
+ *
+ * Usage in product CSS:
+ *     @import url("./groovix-tokens.css");
+ *     :root { --product-accent: var(--accent-tagdeck); }
+ *
+ * Source of truth: Projects/Groovix Design System/MASTER-SPEC.md
+ * When the spec changes, update both this file AND groovix-tokens.py.
+ * ─────────────────────────────────────────────────────────────────────── */
+
+:root {
+
+  /* ─── Tier 0 · Raw colors (theme-editable) — DEFAULT = One Dark Pro ─── */
+  --bg:              #282c34;  /* primary background (soft slate)        */
+  --text:            #abb2bf;  /* primary text (soft slate-white)        */
+  --accent-default:  #61afef;  /* Groovix default accent (blue)          */
+  --accent-2:        #c678dd;  /* secondary accent (purple)              */
+  --accent-3:        #56b6c2;  /* tertiary accent (cyan)                 */
+  --warm:            #e5c07b;  /* semantic warm — mustard                */
+  --sage:            #98c379;  /* semantic positive / success            */
+  --rose:            #e06c75;  /* semantic warning / rough state         */
+  --green:           #98c379;  /* semantic confirmation                  */
+
+  /* ─── Tier 1 · Semantic surfaces ─────────────────────────────────────── */
+  --bg-card:         #21252b;  /* sunken card surface                    */
+  --bg-elevated:     #2c313a;  /* raised modal / dropdown surface        */
+  --bg-deep:         #1c2026;  /* deepest fallback (rare)                */
+  --border:          #3a3f4b;  /* standard hairline                      */
+  --border-strong:   #4b5263;  /* pronounced border (button rest, focus) */
+  --text-dim:        #828997;  /* secondary text                         */
+  --text-faint:      #5c6370;  /* tertiary text / hints                  */
+
+  /* --accent is the *theme* accent. Single-theme products alias it to    */
+  /* --product-accent. Multi-theme products (TagDeck) vary it per theme.  */
+  --accent:          var(--product-accent);
+  --accent-fg:       #1a1d23;  /* WCAG-contrasted text-on-accent (dark)  */
+
+  /* --product-accent is the *brand* color (fixed per product). Each      */
+  /* product overrides this with the appropriate --accent-<product>       */
+  /* token below. Defaults to One Dark Pro blue when no product set.      */
+  --product-accent:  var(--accent-default);
+
+  /* ─── Per-product brand accents (the locked 7) ───────────────────────── */
+  --accent-cratescrape:   #61afef;  /* blue        — CrateScrape  (was copper #c47b3a until 2026-05-25) */
+  --accent-tagdeck:       #e8a05c;  /* amber       — TagDeck       */
+  --accent-readyset:      #74c79c;  /* sage        — ReadySet      */
+  --accent-nexttrack:     #5dd5fa;  /* cyan        — NextTrack     */
+  --accent-mixstem:       #ff7a8c;  /* coral       — MixStem       */
+  --accent-dancebuilder:  #d4a76a;  /* warm        — DanceBuilder  */
+  --accent-eventportal:   #b8a1d6;  /* lavender    — Event Portal  */
+
+  /* ─── Tier 2 · Wash colors (auto-derived) ────────────────────────────── */
+  /* These automatically track --accent. Theme authors never touch them.  */
+  --wash-accent-faint:        color-mix(in srgb, var(--accent)  6%, transparent);
+  --wash-accent-soft:         color-mix(in srgb, var(--accent)  8%, transparent);
+  --wash-accent-card:         color-mix(in srgb, var(--accent)  5%, transparent);
+  --wash-accent-border-soft:  color-mix(in srgb, var(--accent) 25%, transparent);
+  --wash-accent-border:       color-mix(in srgb, var(--accent) 50%, transparent);
+  --wash-warm-border:         color-mix(in srgb, var(--warm)   40%, transparent);
+  --wash-sage-border:         color-mix(in srgb, var(--sage)   40%, transparent);
+  --wash-rose-border:         color-mix(in srgb, var(--rose)   40%, transparent);
+  --wash-green-faint:         color-mix(in srgb, var(--green)   4%, transparent);
+  --wash-row-hover:           color-mix(in srgb, var(--text)    3%, transparent);
+  --wash-row-elevated:        color-mix(in srgb, var(--text)    2%, transparent);
+
+  /* ─── Tier 3 · Motion ────────────────────────────────────────────────── */
+  --motion-instant:     80ms;   /* button press acknowledgement         */
+  --motion-quick:      160ms;   /* hover, focus, toggle states          */
+  --motion-base:       240ms;   /* default color / opacity transitions  */
+  --motion-deliberate: 400ms;   /* view transitions, modal pop          */
+  --motion-cinematic:  700ms;   /* wordmark rise, showcase              */
+
+  --ease-out-quart:    cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-bounce:       cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-linear:       linear;
+
+  /* Spring presets are physics objects (stiffness/damping), not CSS-expressible.
+   * They live as data in groovix-tokens.py (SPRINGS) + each web product's motion
+   * module (e.g. TagDeck src/lib/motion.ts). See MASTER-SPEC §6 "Spring presets":
+   *   snappy 400/30 · smooth 320/32 (default) · gentle 220/30 · bouncy 460/17   */
+
+  /* ─── Tier 4 · Typography ────────────────────────────────────────────── */
+  /* Bowlby One is LOCKED for wordmark only — never tokenized or themed.  */
+  --font-display:   "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-sans:      "Inter", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --font-mono:      "JetBrains Mono", "SF Mono", Menlo, Monaco, monospace;
+
+  /* Variable-font weight scale (Inter + JetBrains Mono are variable).
+   * Replaces standard 400/500/600/700 with fine values for a more
+   * refined hierarchy. Hover variants are animated to over MOTION_QUICK
+   * via font-variation-settings transitions — the Groovix signature. */
+  --wght-quiet:         425;  /* inline-edit rest, low-contrast meta lines     */
+  --wght-body:          475;  /* DEFAULT for body (replaces 400 / Regular)     */
+  --wght-medium:        525;  /* buttons rest, inline links, body emphasis     */
+  --wght-medium-hover:  575;  /* buttons hover — animated via MOTION_QUICK     */
+  --wght-strong:        625;  /* primary buttons rest, active pills, dense    */
+  --wght-strong-hover:  675;  /* primary buttons hover — animated              */
+  --wght-eyebrow:       700;  /* eyebrow labels (UPPERCASE, no fine needed)   */
+
+  /* ─── Tier 5 · Spacing ───────────────────────────────────────────────── */
+  --space-2:   2px;
+  --space-4:   4px;
+  --space-8:   8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+
+  /* ─── Tier 6 · Radius ────────────────────────────────────────────────── */
+  --radius-sm:    4px;   /* inputs, secondary buttons, table cells       */
+  --radius-md:    7px;   /* primary buttons, info icons                  */
+  --radius-lg:   14px;   /* filter pills, chips                          */
+  --radius-pill: 999px;  /* fully-rounded pills (status badges)          */
+
+  /* ─── Tier 7 · Iconography (Lucide library — MASTER-SPEC §12) ────────── */
+  --icon-sm:  14px;   /* inline with 12px body text                       */
+  --icon-md:  16px;   /* DEFAULT — buttons, controls, table cells         */
+  --icon-lg:  20px;   /* section headers, prominent triggers              */
+  --icon-xl:  24px;   /* hero / large feature                             */
+  --icon-stroke-default: 1.5;   /* Lucide's native default                */
+  --icon-stroke-emphasis: 2;    /* primary actions / active — sparingly  */
+
+  /* ─── Tier 8 · DJ-domain colors (MASTER-SPEC §13) ─────────────────────────
+   * Domain semantics, NOT theme-editable. Same hex everywhere across the
+   * Groovix suite — Serato users already read these as data.            */
+
+  /* Camelot wheel — 24 keys, outer ring (minor) above inner ring (major) */
+  --cam-1a:  #cc3a4c;  --cam-1b:  #ff7a7a;
+  --cam-2a:  #dd6d3c;  --cam-2b:  #ff9959;
+  --cam-3a:  #d9a23d;  --cam-3b:  #ffce5b;
+  --cam-4a:  #b5c14a;  --cam-4b:  #e6e26a;
+  --cam-5a:  #73b94a;  --cam-5b:  #a4dc6a;
+  --cam-6a:  #3aa66d;  --cam-6b:  #5fd190;
+  --cam-7a:  #3ba599;  --cam-7b:  #5fcebd;
+  --cam-8a:  #3aa1c0;  --cam-8b:  #5fc4dc;
+  --cam-9a:  #4f86cf;  --cam-9b:  #79a6e8;
+  --cam-10a: #6c5ec9;  --cam-10b: #9988e3;
+  --cam-11a: #a04ec1;  --cam-11b: #c576e0;
+  --cam-12a: #c941a3;  --cam-12b: #e570c1;
+
+  /* BPM tier coloring — apply as text color (not bg). getBpmColor(bpm)   */
+  --bpm-slow:        #c47b3a;  /* <90    — ballads, slow jams              */
+  --bpm-downtempo:   #e8a05c;  /* 90-109 — R&B, hip-hop                    */
+  --bpm-pop:         #f0c060;  /* 110-124 — indie / pop / disco floor      */
+  --bpm-house:       #a4dc6a;  /* 125-134 — house / disco peak             */
+  --bpm-techno:      #5fcebd;  /* 135-149 — high-energy / techno           */
+  --bpm-dnb:         #79a6e8;  /* 150+    — drum & bass / hardstyle        */
+  --bpm-unknown:     #5a5852;  /* missing  — dim text fallback             */
+
+  /* Energy 1-10 gradient — cool→hot. Apply as fill for chips + bars.    */
+  --energy-1:  #4a6b8e;  --energy-2:  #5b7a96;  --energy-3:  #6e8a9d;
+  --energy-4:  #8a9892;  --energy-5:  #a4a380;  --energy-6:  #bda060;
+  --energy-7:  #c98a4a;  --energy-8:  #d6713a;  --energy-9:  #df5b2f;
+  --energy-10: #e54424;
+
+  /* ─── Tier 9 · Platform inset (MASTER-SPEC §21) ───────────────────────────
+   * Reserve room for the macOS traffic-light cluster when the window
+   * uses titleBarStyle=Overlay. Override to 0 on Windows / Linux.      */
+  --titlebar-left-inset: 78px;
+
+  /* ─── Shadow + scrim ─────────────────────────────────────────────────── */
+  --shadow-toast:    0 8px 28px rgba(0, 0, 0, 0.55);
+  --shadow-modal:    0 24px 60px rgba(0, 0, 0, 0.6);
+  --shadow-tooltip:  0 14px 32px rgba(0, 0, 0, 0.6),
+                     0 2px 6px rgba(0, 0, 0, 0.4),
+                     inset 0 1px 0 var(--wash-accent-border-soft);
+  --modal-backdrop:  rgba(15, 18, 22, 0.6);
+}
+
+/* ─── Per-product accent override classes ──────────────────────────────────
+ * Add ONE of these classes to the <html> or <body> root of each product
+ * to set --product-accent (and --accent for single-theme products). Themed
+ * products (TagDeck) override --accent separately per theme; the override
+ * here just sets the brand color used in the wordmark + brand surfaces.
+ * ─────────────────────────────────────────────────────────────────────── */
+
+html.groovix-product-cratescrape  { --product-accent: var(--accent-cratescrape); }
+html.groovix-product-tagdeck      { --product-accent: var(--accent-tagdeck); }
+html.groovix-product-readyset     { --product-accent: var(--accent-readyset); }
+html.groovix-product-nexttrack    { --product-accent: var(--accent-nexttrack); }
+html.groovix-product-mixstem      { --product-accent: var(--accent-mixstem); }
+html.groovix-product-dancebuilder { --product-accent: var(--accent-dancebuilder); }
+html.groovix-product-eventportal  { --product-accent: var(--accent-eventportal); }
+
+/* ─── Optical sizing — always on for Inter (free legibility win) ──────── */
+:root {
+  font-optical-sizing: auto;
+}
+
+/* ─── prefers-reduced-motion ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

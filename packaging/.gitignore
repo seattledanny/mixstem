@@ -1,0 +1,2 @@
+# Build artifacts (root .gitignore already covers build/ and dist/ globally)
+*.log

@@ -1,0 +1,40 @@
+# MixStem v0.1 — runtime dependencies
+#
+# Installed into ./.venv (Python 3.13). Torch + Demucs dominate install time and disk
+# (~2.5 GB); everything else is small. Do NOT pip install while a build agent is running
+# against this venv — concurrent installs corrupt it.
+
+# ── Stem separation ──────────────────────────────────────────────────────────
+# Demucs v4 (Hybrid Transformer). torch is pulled in by demucs but pinned here too so the
+# MPS-capable build is explicit: MixStem prefers Apple GPU and falls back to CPU.
+torch>=2.4
+torchaudio>=2.4
+demucs>=4.0
+
+# ── Analysis ─────────────────────────────────────────────────────────────────
+# Beat tracking, onset detection, structural segmentation.
+librosa>=0.10
+numpy>=1.26
+scipy>=1.11
+
+# ── Audio I/O ────────────────────────────────────────────────────────────────
+# soundfile handles AIFF/WAV/FLAC natively; ffmpeg (system, /opt/homebrew/bin) handles
+# MP3/M4A decode and MP3 encode.
+soundfile>=0.12
+
+# ── Loudness ─────────────────────────────────────────────────────────────────
+# ITU-R BS.1770 integrated loudness for output normalisation.
+pyloudnorm>=0.1.1
+
+# ── Tags ─────────────────────────────────────────────────────────────────────
+# Read artist/title/BPM/key off the source, write them onto the rendered edit.
+mutagen>=1.47
+
+# ── App shell ────────────────────────────────────────────────────────────────
+# Same stack as CrateScrape and ReadySet: Flask serves the UI, pywebview wraps it in a
+# native window.
+flask>=3.0
+pywebview>=5.0
+
+# ── Dev / test ───────────────────────────────────────────────────────────────
+pytest>=8.0
