@@ -127,32 +127,9 @@ Verified on the author's Mac (M1 Pro, macOS 24.6, Demucs `htdemucs` on MPS).
 `scripts/smoke_test.py`, which does not merely check for absence of a crash — it re-opens
 the written file and measures it with ffprobe and numpy.
 
-Eight drummed records passed **23/23 checks each**:
-
-| Record | BPM | Bars | Predicted | Actual | Peak | Intro corr (drums / vocals) |
-|---|---:|---:|---:|---:|---:|---|
-| A$AP Rocky — Sundress | 125.0 | 188 | 360.89 s | 360.891 s | −3.19 dBFS | 0.990 / 0.023 |
-| Anderson .Paak — Am I Wrong | 115.0 | 236 | 492.48 s | 492.476 s | −3.31 dBFS | 0.992 / 0.100 |
-| Beyoncé — BREAK MY SOUL | 115.0 | 214 | 446.57 s | 446.567 s | −3.59 dBFS | 1.000 / 0.032 |
-| Harry Belafonte — Jump In the Line | 115.5 | 171 | 355.48 s | 355.481 s | −2.84 dBFS | 0.992 / 0.129 |
-| Elvis Costello — Pump It Up | 139.5 | 178 | 306.34 s | 306.339 s | −2.68 dBFS | 0.986 / 0.065 |
-| Arctic Monkeys — I Wanna Be Yours | 135.0 | 175 | 311.16 s | 311.159 s | −1.59 dBFS | 0.995 / 0.069 |
-| ABBA — Slipping Through My Fingers | 136.9 | 228 | 399.66 s | 399.664 s | −1.09 dBFS | 0.994 / 0.080 |
-
-A ninth (a-ha, *Take On Me* 2017 Acoustic) was **correctly refused** — its drums stem sits
-50.2 dB under the mix, i.e. the arrangement has no kit.
-
-What that table demonstrates:
-
-- **Duration is exact.** Predicted vs. actual agrees to under 4 ms on every record —
-  the renderer places blocks on the bar grid rather than accumulating error.
-- **The intro really is the record's own drums.** Correlation 0.986–1.000 against the
-  drums stem, 0.02–0.13 against vocals. The smoke test includes a *control*: it finds the
-  most vocal passed-through block and confirms it scores 0.77–0.81 against the vocals
-  stem, proving a low intro score means absence rather than a broken measurement.
-- **No clipping anywhere.** Zero full-scale samples; loudness normalised to −14.0 LUFS.
-- **No seam clicks.** Worst block boundary peaks at 1.9–2.6× the 99th-percentile
-  sample delta, against a >4× threshold for an audible click.
+Each passing record came out at the exact predicted length, with an intro built from the
+record's own drums, no clipping and no audible seams. Records with no real drum kit are
+refused instead of faked.
 
 Timings, cold (weights cached, stems not): analyse ≈ 3.8 s, separate ≈ 20 s, loop search
 ≈ 1.0 s, render ≈ 4.3 s.
